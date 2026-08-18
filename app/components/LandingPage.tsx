@@ -29,11 +29,33 @@ const milestones = [
 ] as const;
 
 const faqs = [
-  ["Tên pháp lý của dự án là gì?", "Tên trong hồ sơ và nguồn chính thức là “Dự án Khu nhà ở phức hợp cao tầng phường Tam Hiệp”. “Bcons Central Park” là tên nhận diện đang được sử dụng trên thị trường."],
-  ["Dự án đã có giá bán chính thức chưa?", "Chưa có bảng giá chính thức được xác minh tại thời điểm cập nhật. Bạn có thể để lại thông tin để nhận thông báo khi bảng hàng và chính sách được công bố."],
-  ["Khi nào dự án bàn giao?", "Các mốc 2028–2029 trên một số trang thị trường chưa đồng nhất. Website chỉ cập nhật thời điểm bàn giao khi có tài liệu chính thức."],
-  ["Hình ảnh trên website có phải ảnh thực tế?", "Hình ngoại khu và tiện ích là phối cảnh minh họa; hình nội thất là không gian tham khảo. Thiết kế thực tế có thể thay đổi theo hồ sơ được phê duyệt."],
+  ["Bcons Central Park ở đâu?", "Khu đất dự án thuộc phường Tam Hiệp, Đồng Nai; phía Nam giáp đường Phan Trung theo hồ sơ công khai. Đây là khu vực kết nối với mạng lưới tiện ích hiện hữu của Biên Hòa."],
+  ["Giá bán Bcons Central Park đã được công bố chưa?", "Chưa có bảng giá chính thức được xác minh tại thời điểm cập nhật. Bạn có thể để lại thông tin để nhận thông báo khi bảng hàng và chính sách thanh toán được công bố."],
+  ["Quy mô dự án Bcons Central Park ra sao?", "Nguồn công khai xác nhận khu đất khoảng 27.455,7 m², gồm 22 tầng nổi, 2 tầng hầm, hơn 2.800 căn hộ và gần 7.700 m² đất cây xanh."],
+  ["Tiện ích Bcons Central Park dự kiến gồm những gì?", "Định hướng quy hoạch có thương mại – dịch vụ, nhà trẻ, khu sinh hoạt cộng đồng, bãi đậu xe, cây xanh công cộng và hạ tầng kỹ thuật đồng bộ."],
+  ["Bcons Central Park có những loại căn hộ nào?", "Cơ cấu căn 1–3 phòng ngủ và tiêu chuẩn bàn giao chưa có tài liệu chính thức được xác minh. Hình nội thất trên website chỉ là không gian tham khảo."],
+  ["Pháp lý và tiến độ Bcons Central Park hiện thế nào?", "Dự án đã có quyết định giao, cho thuê đất và tổ chức lễ động thổ ngày 27.05.2026. Các mốc tiếp theo sẽ được cập nhật khi có công bố chính thức."],
+  ["Đăng ký nhận bảng giá Bcons Central Park bằng cách nào?", "Bạn chỉ cần để lại họ tên và số điện thoại ở biểu mẫu cuối trang. Bộ phận tư vấn sẽ liên hệ khi bảng giá hoặc chính sách mới được công bố."],
 ] as const;
+
+function BrandLockup({ priority = false }: { priority?: boolean }) {
+  return (
+    <>
+      <span className="brand-logo-frame">
+        <Image
+          className="brand-logo"
+          src="/images/logo-bcons.jpg"
+          alt="Logo Tập đoàn Bcons"
+          width={781}
+          height={400}
+          sizes="140px"
+          priority={priority}
+        />
+      </span>
+      <span className="brand-project-name">Central Park</span>
+    </>
+  );
+}
 
 type SubmitState = { type: "idle" | "loading" | "success" | "error"; message: string };
 
@@ -119,8 +141,7 @@ export default function LandingPage() {
       <a className="skip-link" href="#noi-dung-chinh">Đi tới nội dung chính</a>
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <a className="brand" href="#top" aria-label="Bcons Central Park - Trang chủ">
-          <span className="brand-mark" aria-hidden="true">B</span>
-          <span className="brand-copy"><strong>BCONS</strong><small>CENTRAL PARK</small></span>
+          <BrandLockup priority />
         </a>
         <nav className="desktop-nav" aria-label="Điều hướng chính">
           {navItems.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
@@ -141,8 +162,8 @@ export default function LandingPage() {
         <div className="hero-shade" /><div className="hero-glow" />
         <div className="hero-content" id="noi-dung-chinh">
           <p className="hero-kicker">TỔ HỢP NHÀ Ở CAO TẦNG · TAM HIỆP, ĐỒNG NAI</p>
-          <h1 id="hero-title">Nhịp sống mới,<span>giữa tâm điểm kết nối.</span></h1>
-          <p className="hero-intro">Một không gian sống được định hướng đồng bộ giữa căn hộ, thương mại – dịch vụ và mảng xanh ngay trên trục Phan Trung.</p>
+          <h1 id="hero-title">Bcons Central Park<span>Căn hộ mới tại Tam Hiệp, Biên Hòa.</span></h1>
+          <p className="hero-intro">Thông tin dự án Bcons Central Park được cập nhật theo nguồn công khai: vị trí trên trục Phan Trung, quy mô, tiện ích, pháp lý, tiến độ và bảng giá khi công bố.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#lien-he">Nhận bộ thông tin <span aria-hidden="true">↗</span></a>
             <a className="button button-ghost" href="#tong-quan">Khám phá dự án <span aria-hidden="true">↓</span></a>
@@ -160,8 +181,8 @@ export default function LandingPage() {
       <section className="intro-section section" id="tong-quan">
         <div className="section-shell">
           <div className="section-heading split-heading" data-reveal>
-            <div><p className="eyebrow"><span>01</span> Tổng quan</p><h2>Một quỹ đất hiếm cho nhịp sống đô thị mới.</h2></div>
-            <p className="lead-copy">Bcons Central Park là tên nhận diện thị trường của dự án khu nhà ở phức hợp cao tầng tại phường Tam Hiệp. Dự án được định hướng trở thành một điểm ở mới với hệ tiện ích phục vụ đời sống hằng ngày.</p>
+            <div><p className="eyebrow"><span>01</span> Tổng quan</p><h2>Tổng quan dự án Bcons Central Park.</h2></div>
+            <p className="lead-copy">Bcons Central Park là tên nhận diện thị trường của dự án khu nhà ở phức hợp cao tầng tại phường Tam Hiệp. Dự án còn được tìm kiếm với các tên Bcons Tam Hiệp, Bcons Phan Trung và Bcons Biên Hòa.</p>
           </div>
           <div className="overview-grid">
             <figure className="overview-visual" data-reveal>
@@ -182,7 +203,7 @@ export default function LandingPage() {
 
       <section className="location-section section" id="vi-tri">
         <div className="section-shell">
-          <div className="location-top" data-reveal><p className="eyebrow eyebrow-light"><span>02</span> Vị trí</p><h2>Trên trục Phan Trung, giữa mạng lưới sống hiện hữu.</h2><p>Khu đất thuộc phường Tam Hiệp, Đồng Nai; phía Nam giáp đường Phan Trung. Từ đây, cư dân tiếp cận hệ thống giáo dục, y tế, thương mại và các trục giao thông của khu vực Biên Hòa.</p></div>
+          <div className="location-top" data-reveal><p className="eyebrow eyebrow-light"><span>02</span> Vị trí</p><h2>Vị trí Bcons Central Park trên trục Phan Trung.</h2><p>Khu đất thuộc phường Tam Hiệp, Đồng Nai; phía Nam giáp đường Phan Trung. Từ đây, cư dân tiếp cận hệ thống giáo dục, y tế, thương mại và các trục giao thông của khu vực Biên Hòa.</p></div>
           <div className="location-grid">
             <div className="location-map" data-reveal>
               <iframe title="Bản đồ khu vực Phan Trung, Tam Hiệp, Đồng Nai" src="https://www.google.com/maps?q=Phan+Trung,+Tam+Hi%E1%BB%87p,+%C4%90%E1%BB%93ng+Nai&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
@@ -199,7 +220,7 @@ export default function LandingPage() {
 
       <section className="amenities-section section" id="tien-ich">
         <div className="section-shell">
-          <div className="section-heading amenities-heading" data-reveal><div><p className="eyebrow"><span>03</span> Tiện ích dự kiến</p><h2>Mỗi ngày, một khoảng xanh để trở về.</h2></div><p>Không phô trương bằng số lượng, trải nghiệm sống được tổ chức quanh những nhu cầu thiết thực: nghỉ ngơi, vận động, vui chơi và kết nối.</p></div>
+          <div className="section-heading amenities-heading" data-reveal><div><p className="eyebrow"><span>03</span> Tiện ích dự kiến</p><h2>Tiện ích Bcons Central Park dự kiến.</h2></div><p>Trải nghiệm sống được tổ chức quanh những nhu cầu thiết thực: nghỉ ngơi, vận động, vui chơi, học tập và kết nối cộng đồng.</p></div>
           <div className="amenity-list">{amenities.map((item) => <article className="amenity-card" key={item.number} data-reveal><div className="amenity-image-wrap"><Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) 82vw, 33vw" /><span>{item.number}</span></div><div className="amenity-copy"><h3>{item.title}</h3><p>{item.body}</p><small>Hình ảnh minh họa / phối cảnh</small></div></article>)}</div>
           <div className="planning-strip" data-reveal><p className="micro-label">TRONG ĐỊNH HƯỚNG QUY HOẠCH</p><div className="planning-items">{[["TM", "Thương mại – dịch vụ"], ["NT", "Nhà trẻ"], ["CĐ", "Sinh hoạt cộng đồng"], ["CX", "Cây xanh công cộng"], ["BX", "Bãi đậu xe & hạ tầng"]].map(([abbr, label]) => <div key={abbr}><span>{abbr}</span><p>{label}</p></div>)}</div></div>
         </div>
@@ -207,7 +228,7 @@ export default function LandingPage() {
 
       <section className="residence-section section" id="can-ho">
         <div className="section-shell"><div className="residence-grid">
-          <div className="residence-copy" data-reveal><p className="eyebrow eyebrow-light"><span>04</span> Không gian căn hộ</p><h2>Gọn vừa đủ.<br />Sáng vừa vặn.<br /><em>Sống thật riêng.</em></h2><p>Những gợi ý không gian dưới đây thể hiện tinh thần sống hiện đại, ưu tiên ánh sáng và công năng. Thiết kế, vật liệu và tiêu chuẩn bàn giao chính thức đang được cập nhật.</p>
+          <div className="residence-copy" data-reveal><p className="eyebrow eyebrow-light"><span>04</span> Không gian căn hộ</p><h2>Không gian căn hộ<br /><em>Bcons Central Park.</em></h2><p>Những gợi ý không gian dưới đây thể hiện tinh thần sống hiện đại, ưu tiên ánh sáng và công năng. Cơ cấu căn hộ, vật liệu và tiêu chuẩn bàn giao chính thức đang được cập nhật.</p>
             <div className="gallery-controls" aria-label="Chọn hình căn hộ">{galleryItems.map((item, index) => <button type="button" key={item.src} className={activeGallery === index ? "is-active" : ""} onClick={() => setActiveGallery(index)} aria-label={`Xem ${item.label}`} aria-pressed={activeGallery === index}><span>0{index + 1}</span>{item.label}</button>)}</div>
           </div>
           <div className="residence-gallery" data-reveal><button type="button" className="gallery-main" onClick={() => setLightboxOpen(true)} aria-label={`Phóng to: ${activeImage.label}`}><Image src={activeImage.src} alt={activeImage.alt} width={1024} height={576} sizes="(max-width: 760px) 100vw, 60vw" /><span className="expand-icon" aria-hidden="true">↗</span><span className="gallery-label">Hình ảnh căn hộ tham khảo</span></button><div className="gallery-counter"><span>0{activeGallery + 1}</span><i /><span>0{galleryItems.length}</span></div></div>
@@ -215,17 +236,17 @@ export default function LandingPage() {
       </section>
 
       <section className="timeline-section section" id="tien-do"><div className="section-shell">
-        <div className="section-heading timeline-heading" data-reveal><div><p className="eyebrow"><span>05</span> Dấu mốc dự án</p><h2>Tiến độ được kể bằng những mốc đã xác minh.</h2></div><p>Chúng tôi chỉ hiển thị thông tin đã xuất hiện trong nguồn công khai và cập nhật mốc tiếp theo khi có công bố chính thức.</p></div>
+        <div className="section-heading timeline-heading" data-reveal><div><p className="eyebrow"><span>05</span> Dấu mốc dự án</p><h2>Tiến độ và pháp lý Bcons Central Park.</h2></div><p>Chúng tôi chỉ hiển thị thông tin đã xuất hiện trong nguồn công khai và cập nhật mốc tiếp theo khi có công bố chính thức.</p></div>
         <div className="timeline" data-reveal>{milestones.map(([date, title, body], index) => <article key={date} className={index === 2 ? "is-current" : ""}><div className="timeline-marker"><span>{index + 1}</span></div><p className="timeline-date">{date}</p><h3>{title}</h3><p>{body}</p></article>)}</div>
       </div></section>
 
       <section className="faq-section section" id="faq"><div className="section-shell faq-grid">
-        <div className="faq-heading" data-reveal><p className="eyebrow"><span>06</span> Câu hỏi thường gặp</p><h2>Thông tin rõ ràng trước mỗi quyết định.</h2><p>Cập nhật gần nhất: 18.08.2026</p></div>
+        <div className="faq-heading" data-reveal><p className="eyebrow"><span>06</span> Câu hỏi thường gặp</p><h2>Thông tin Bcons Central Park thường được tìm kiếm.</h2><p>Cập nhật gần nhất: 18.08.2026</p></div>
         <div className="faq-list" data-reveal>{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>0{index + 1}</span>{question}<i aria-hidden="true">+</i></summary><p>{answer}</p></details>)}</div>
       </div></section>
 
       <section className="contact-section section" id="lien-he"><div className="contact-orb contact-orb-one" /><div className="contact-orb contact-orb-two" /><div className="section-shell contact-grid">
-        <div className="contact-copy" data-reveal><p className="eyebrow eyebrow-light"><span>07</span> Nhận thông tin</p><h2>Đón đầu thông tin,<br /><em>không bỏ lỡ nhịp mới.</em></h2><p>Để lại thông tin để nhận cập nhật về bảng hàng, chính sách và tiến độ ngay khi có công bố chính thức.</p><div className="contact-promise"><span aria-hidden="true">✓</span><p><strong>Tư vấn có chọn lọc</strong> Không gửi thông tin dồn dập, không chia sẻ dữ liệu của bạn.</p></div></div>
+        <div className="contact-copy" data-reveal><p className="eyebrow eyebrow-light"><span>07</span> Nhận thông tin</p><h2>Nhận bảng giá Bcons Central Park<br /><em>khi được công bố.</em></h2><p>Để lại thông tin để nhận cập nhật về bảng hàng, chính sách thanh toán và tiến độ ngay khi có công bố chính thức.</p><div className="contact-promise"><span aria-hidden="true">✓</span><p><strong>Tư vấn có chọn lọc</strong> Không gửi thông tin dồn dập, không chia sẻ dữ liệu của bạn.</p></div></div>
         <form className="lead-form" onSubmit={handleSubmit} data-reveal noValidate>
           <div className="form-heading"><p>ĐĂNG KÝ TƯ VẤN</p><span>01 phút</span></div>
           <label><span>Họ và tên *</span><input type="text" name="fullName" autoComplete="name" placeholder="Nguyễn Minh Anh" minLength={2} maxLength={100} required /></label>
@@ -244,7 +265,7 @@ export default function LandingPage() {
         <a href="https://dongnai.gov.vn/vi/news/Tin-chi-dao-dieu-hanh/quyet-dinh-ve-viec-giao-dat-cho-thue-dat-thong-qua-dau-gia-quyen-su-dung-dat-de-thuc-hien-du-an-khu-nha-o-phuc-hop-cao-tang-phuong-tam-hiep-tinh-dong-nai-59705.html" target="_blank" rel="noreferrer">Hồ sơ giao đất <span>↗</span></a>
       </div></div></section>
 
-      <footer className="site-footer"><div className="section-shell footer-top"><a className="brand footer-brand" href="#top" aria-label="Về đầu trang"><span className="brand-mark" aria-hidden="true">B</span><span className="brand-copy"><strong>BCONS</strong><small>CENTRAL PARK</small></span></a><div className="footer-title"><p>TỔ HỢP NHÀ Ở CAO TẦNG</p><h2>Một nhịp sống mới tại Tam Hiệp.</h2></div><a className="footer-up" href="#top" aria-label="Lên đầu trang">↑</a></div><div className="section-shell footer-bottom"><p>“Bcons Central Park” là tên nhận diện được sử dụng trên thị trường. Hình ảnh phối cảnh chỉ mang tính minh họa. Thông tin chính thức căn cứ hồ sơ và công bố của đơn vị triển khai dự án.</p><p>© 2026 Bcons Central Park · Landing page thông tin dự án</p></div></footer>
+      <footer className="site-footer"><div className="section-shell footer-top"><a className="brand footer-brand" href="#top" aria-label="Về đầu trang"><BrandLockup /></a><div className="footer-title"><p>TỔ HỢP NHÀ Ở CAO TẦNG</p><h2>Một nhịp sống mới tại Tam Hiệp.</h2></div><a className="footer-up" href="#top" aria-label="Lên đầu trang">↑</a></div><div className="section-shell footer-bottom"><p>“Bcons Central Park” là tên nhận diện được sử dụng trên thị trường. Hình ảnh phối cảnh chỉ mang tính minh họa. Thông tin chính thức căn cứ hồ sơ và công bố của đơn vị triển khai dự án.</p><p>© 2026 Bcons Central Park · Landing page thông tin dự án</p></div></footer>
 
       <a className="mobile-sticky-cta" href="#lien-he">Nhận thông tin dự án <span aria-hidden="true">↗</span></a>
 
