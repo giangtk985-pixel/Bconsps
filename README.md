@@ -34,6 +34,8 @@ Chạy migration tại [`supabase/migrations/2026081801_create_leads.sql`](supab
 
 Migration tạo bảng `public.leads`, bật Row Level Security, chỉ cấp quyền `INSERT` cho vai trò `anon`/`authenticated` và không tạo policy đọc. Form gửi dữ liệu qua `POST /api/leads`.
 
+Các cột chính: `full_name`, `phone`, `interest`, `consent`, UTM và `created_at`.
+
 ## Kiểm tra
 
 ```bash
@@ -44,3 +46,5 @@ npm run build
 ## Lưu ý nội dung
 
 “Bcons Central Park” là tên nhận diện đang được sử dụng trên thị trường. Tên pháp lý theo nguồn công khai là “Dự án Khu nhà ở phức hợp cao tầng phường Tam Hiệp”. Hình ảnh phối cảnh chỉ mang tính minh họa; giá bán, chính sách và thời điểm bàn giao chỉ nên cập nhật khi có công bố chính thức.
+
+Nguồn chính được dẫn trực tiếp trong footer của website, gồm Tập đoàn Bcons và Cổng thông tin tỉnh Đồng Nai.
